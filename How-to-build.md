@@ -8,13 +8,23 @@ Install and build midi USB host driver for raspberry pico: [usb_midi_host](https
 
 Refer to [midi USB host driver for raspberry pico](https://github.com/rppicomidi/usb_midi_host) to install the driver.   
 
-# Pico extras (required to support pimironi's pico audio board)
+# Pico extras (required to support Pimironi's pico audio board)
 This demo requires the [pico-extras](https://github.com/raspberrypi/pico-extras) repository to compile.   
 You should clone it alongside `pico-sdk`. Assuming you installed pico-sdk in the `$HOME/foo directory`, you should do the following:      
 
 ```
 cd $HOME/foo
 git clone https://github.com/raspberrypi/pico-extras
+```   
+
+You will also need to build pico-extras; to do this (assuming pico-SDK is installed and built already, and assuming you installed pico-extras in the `$HOME/foo directory`)   
+```
+export PICO_SDK_PATH=$HOME/foo/pico-sdk/
+cd $HOME/foo/pico-extras
+mkdir build
+cd build
+cmake ..
+make
 ```   
 
 If you're using Visual Studio Code you can add this to `settings.json`:   
