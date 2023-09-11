@@ -7,18 +7,18 @@
 ## song excel file
 Before actually using picopanion, you need to program it! By "programming", I mean providing the song data so picopanion can play the right chords when required.
 Excel file **songs.xls** is here to help you! It contains song data, and by changing the song data, you can instruct picopanion on the notes/chords that should be played. Below is an extract of **songs.xls**. Note you can use any name to name your excel song file:   
-![](https://github.com/denybear/picovation/blob/main/pictures/Picture4.png)
+![](https://github.com/denybear/picopanion/blob/main/pictures/Picture8.png)
 
 Let's review line by line:
 1. First, as you can see in the excel tabs at the bottom of the picture, you have a tab per song. If you want to create a new song, just add a new tab and make sure you name it properly: name of the tab shall start with the song number (between `000` and `063`), then any name as you wish (to help you remember which song it is). The song number is mandatory and will help you loading the song when using picopanion: basically, you press/hold the "select song" button, and press the pad corresponding to the song's number. then release "select song" button and song is loaded. Refer to the below table to understand which pad of the Launchpad corresponds to which song number.   
-![](https://github.com/denybear/picovation/blob/main/pictures/Picture4.png)   
+![](https://github.com/denybear/picopanion/blob/main/pictures/Picture10.png)   
 
 1. Note that the xls array has 6 columns: 4 first rows are audio channels, then pad number, then pad color. Note you can have up to 8 audio channels for a song, and an unlimited number of steps (rows). 
 1. Look at first row of excel file: note you can put comments in first cell (ie. in column "A") of any row; just make sure your comment starts with `//` or `!!`, `==`, `#`, `**`...
 1. You can also use cell colors to better highlight the song structure.
 1. Row 2 lists the instrument used for each audio channel of the song (again: up to 8 audio channels per song); choice is between: `piano`, `piano2`, `reed`, `guitar`, `pluckedguitar`, `bass`, `violin`, `horn`, `oboe`, `clarinette`, `flute`. Each of them have different sound waveforms and ADSR envelopes. You can create for own instruments, see below.
 1. Row 4 etc describes a "step" in the song: for each channel, precise the note (from `A0` to `C8`). Next cell corresponds to pad number (in hexadecimal, hence the `0x` prefix): refer to the below table to know each pad number (in hexadecimal again). Last cell corresponds to pad color; only 4 colors are available with my Novation Launchpad: `red`, `yellow`, `amber`, `orange`. Empty cell means no color. You can have `green`, although I don't recommend it as green is used to show "next step in the song".    
-![](https://github.com/denybear/picovation/blob/main/pictures/Picture4.png)   
+![](https://github.com/denybear/picopanion/blob/main/pictures/Picture9.png)   
 
 ## Processing your song
 Once you have created your excel song file, you need to "process" it so it can be used by picopanion. This is done in 2 steps:   
@@ -41,26 +41,29 @@ Explore the `waveforms` folder. You have basically 2 different ways to design a 
 1. SVG256.py generates a waveform from a SVG drawing. Use `piano.svg` as an example, or you can start drawing your own waveform from `empty.svg`. Explore the sourcecode to better understand.   
 
 For these 2 programs, output is a `.csv` file that can be pasted to `synth.cpp` to create a new instrument; however `synth.cpp` shall also be modified to take this new instrument into account.   
-
-
-# How does Novation Circuit work?
-Novation Circuit groovebox as a strange behaviour when connected to MIDI host (ie. the pico in this case):
-* If you press "PLAY/STOP" from the groovebox's keypad, then the groovebox uses its internal clock: in this case, only PREVIOUS and NEXT session switches work on the foot pedal. The other foot switches will have no effect.
-* If you press "PLAY/STOP" or "CONTINUE/STOP" from the foot pedal, then the groovebox assumes an external clock to be sent: in this case, all the foot switches should work: PREVIOUS, NEXT, CONTINUE/STOP, PLAY/STOP, TAP TEMPO. In this case however, you need to send external clock signal to groovebox, that is to activate TAP TEMPO functionality. Failing in doing this will cause Novation Circuit not to play any note.   
-
-# What are the functions provided by the foot switches?
-Working all the time:
-* PREVIOUS: select previous session (previous song) on the Novation Circuit (device will continue to play, BPM will be unchanged)
-* NEXT: select next session (next song) on the Novation Circuit (device will continue to play, BPM will be unchanged)   
    
 
-Working only when the TAP TEMPO functionality is ON (ie. pico provides external clock to Novation Circuit):
-* PLAY / STOP: Pressing while device is playing stops the playing of the session. Pressing again plays the session from the start of the session.
-* CONTINUE / STOP: Pressing while device is playing stops the playing of the session. Pressing again plays the session from the position where the playing previously stopped (ie. continue from previous position).
-* TAP TEMPO: Press the switch at least twice so tempo aligns with the press rate (at 1 beat per press). Pressing twice will cause pico to send MIDI clock signals to groovebox, and groveboox will therefore align BPM to the press rate. If you press and hold for more than 2 seconds, then TAP TEMPO functionality is disabled; Novation Circuit groovebox will revert back to its internal clock.   
-   
+# How does picopanion work?
+## picopanion functions
+There are 3 functions on picopanion, as shown below:   
+![](https://github.com/denybear/picopanion/blob/main/pictures/Picture2.png)   
 
-![](https://github.com/denybear/picovation/blob/main/pictures/Picture4.png)
+* Select song: basically, you press/hold the "select song" button, and press the pad corresponding to the song's number. then release "select song" button and song is loaded. Refer to the below table to understand which pad of the Launchpad corresponds to which song number.   
+![](https://github.com/denybear/picopanion/blob/main/pictures/Picture10.png)   
+* Change instrument: pressing one will change all the song's instrument to the next one. In order: `piano`, `piano2`, `reed`, `guitar`, `pluckedguitar`, `bass`, `violin`, `horn`, `oboe`, `clarinette`, `flute`. So if your song's instrument is bass, pressing first time will switch to violin, then a second time will switch to horn, etc. From flute, pressing another time will switch back to piano. Note that loading the song again will reset the instruments to its value. Note each instrument has its own waveform and ADSR envelope.
+* Reset position: pressing the key will bring "green" position indicator back to step 0 in the song.   
+   
+## Making it work
+### Main concepts
+* picopanion songs are divided into steps; each step could be a bar, half a bar, or anything you want. Most of the time, a "step" corresponds to a chord change in your song.
+* Each step is assigned a to pad (and optionally a pad color) on the lauchpad.
+* Pressing any pad (assigned to a step) will play the corresponding step, as defined in the song excel file (could be a chord, a single note, etc). You can press a pad any number of times.
+* Pressing a pad not assign to a step will play no sound, and will stop currently playing sounds.
+* Pad in green is the position indicator, showing the next pad to be pressed in order to follow the song's structure. So if you push the green pad all the time, you will play to full song according to the structure that you defined in the song excel file.   
+
+### Using the launchpad
+
+### Using the external optional controller
 
 
 # Demo
