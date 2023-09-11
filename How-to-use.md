@@ -36,7 +36,11 @@ Make sure you copy the new `song.h` to the source directory of picopanion so it 
 Refer to [How to build](https://github.com/denybear/picopanion/wiki/How-to-build) section of the wiki to know how to build picopanion executable; then, load it in your raspberry pico and you should be able to hear your song!   
 
 # Creating more sounds
+Explore the `waveforms` folder. You have basically 2 different ways to design a new instrument, as listed below.   
+1. ONDES256.py generates a waveform according to harmonics. You can define the type of wave form (sinus, triangle, saw1 and saw 2, square), as well level of harmonics, amplitude and phase. Explore the sourcecode to better understand.
+1. SVG256.py generates a waveform from a SVG drawing. Use `piano.svg` as an example, or you can start drawing your own waveform from `empty.svg`. Explore the sourcecode to better understand.   
 
+For these 2 programs, output is a `.csv` file that can be pasted to `synth.cpp` to create a new instrument; however `synth.cpp` shall also be modified to take this new instrument into account.   
 
 
 # How does Novation Circuit work?
