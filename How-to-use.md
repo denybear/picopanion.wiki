@@ -10,7 +10,7 @@ Excel file **songs.xls** is here to help you! It contains song data, and by chan
 ![](https://github.com/denybear/picopanion/blob/main/pictures/Picture8.png)
 
 Let's review line by line:
-1. First, as you can see in the excel tabs at the bottom of the picture, you have a tab per song. If you want to create a new song, just add a new tab and make sure you name it properly: name of the tab shall start with the song number (between `000` and `063`), then any name as you wish (to help you remember which song it is). The song number is mandatory and will help you loading the song when using picopanion: basically, you press/hold the "select song" button, and press the pad corresponding to the song's number. then release "select song" button and song is loaded. Refer to the below table to understand which pad of the Launchpad corresponds to which song number.   
+1. First, as you can see in the excel tabs at the bottom of the picture, there is a tab per song. If you want to create a new song, just add a new tab and make sure you name it properly: name of the tab shall start with the song number (between `000` and `063`), then any name as you wish (to help you remember which song it is). The song number is mandatory and helps you loading the song when using picopanion: basically, press/hold the "select song" button, and press the pad corresponding to the song's number. Then release "select song" button and song is loaded. Refer to the below table to understand which pad of the Launchpad corresponds to which song number.   
 ![](https://github.com/denybear/picopanion/blob/main/pictures/Picture10.png)   
 
 1. Note that the xls array has 6 columns: 4 first rows are audio channels, then pad number, then pad color. Note you can have up to 8 audio channels for a song, and an unlimited number of steps (rows). 
@@ -48,23 +48,27 @@ For these 2 programs, output is a `.csv` file that can be pasted to `synth.cpp` 
 There are 3 functions on picopanion, as shown below:   
 ![](https://github.com/denybear/picopanion/blob/main/pictures/Picture2.png)   
 
-* Select song: basically, you press/hold the "select song" button, and press the pad corresponding to the song's number. then release "select song" button and song is loaded. Refer to the below table to understand which pad of the Launchpad corresponds to which song number.   
+* Select song: press/hold the "select song" button, and press the pad corresponding to the song's number. Then release "select song" button and song is loaded. Refer to the below table to understand which pad of the Launchpad corresponds to which song number.   
 ![](https://github.com/denybear/picopanion/blob/main/pictures/Picture10.png)   
-* Change instrument: pressing one will change all the song's instrument to the next one. In order: `piano`, `piano2`, `reed`, `guitar`, `pluckedguitar`, `bass`, `violin`, `horn`, `oboe`, `clarinette`, `flute`. So if your song's instrument is bass, pressing first time will switch to violin, then a second time will switch to horn, etc. From flute, pressing another time will switch back to piano. Note that loading the song again will reset the instruments to its value. Note each instrument has its own waveform and ADSR envelope.
-* Reset position: pressing the key will bring "green" position indicator back to step 0 in the song.   
+* Change instrument: pressing one time changes all the song's instrument to the next one. In order: `piano`, `piano2`, `reed`, `guitar`, `pluckedguitar`, `bass`, `violin`, `horn`, `oboe`, `clarinette`, `flute`. So if your song's instrument is bass, pressing first time switches to violin, then a second time switches to horn, etc. From flute, pressing another time switches back to piano. Note that loading the song again resets the instruments to their initial value. Note each instrument has its own waveform and ADSR envelope.
+* Reset position: pressing the key brings "green" position indicator back to step 0 in the song.   
    
 ## Making it work
 ### Main concepts
 * picopanion songs are divided into steps; each step could be a bar, half a bar, or anything you want. Most of the time, a "step" corresponds to a chord change in your song.
 * Each step is assigned a to pad (and optionally a pad color) on the lauchpad.
-* Pressing any pad (assigned to a step) will play the corresponding step, as defined in the song excel file (could be a chord, a single note, etc). You can press a pad any number of times.
-* Pressing a pad not assign to a step will play no sound, and will stop currently playing sounds.
-* Pad in green is the position indicator, showing the next pad to be pressed in order to follow the song's structure. So if you push the green pad all the time, you will play to full song according to the structure that you defined in the song excel file.   
+* Pressing any pad (assigned to a step) plays the corresponding step, as defined in the song excel file (could be a chord, a single note, etc). You can press a same pad many times.
+* Pressing a pad not assigned to a step plays no sound, and stops currently playing sounds.
+* Pad in green is the position indicator, showing the next pad to be pressed in order to follow the song's structure. So if you push the green pad all the time, you play to full song according to the structure that you defined in the song excel file.   
 
 ### Using the launchpad
+* Press pads as your band plays along. If you know song's structure and chord grid well, you cannot get wrong.
+* If your song structure is correct (and the play plays it correct), you end up only pressing the 'green' pad, which always indicates next step in song.
 
 ### Using the external optional controller
-
+* I have created an external controller to control picopanion with only 2 fingers: look at [finished product pictures](https://github.com/denybear/picopanion/wiki/Hardware-requirements#finished-product).
+* Pressing any of the 2 top keys switches to the next step in the song and plays that step. From there, you can press the same key again to replay the same step, or press the other key to move to and play the next step in the song. Playing the entire song then consists in pressing alternatively one key and the other. 
+* Pressing the third key for more than 2 seconds resets the position indicator back to step 0 in the song. That is: it has the same function than the 'reset position' pad on the Launchpad.    
 
 # Demo
 Demo video available [on Youtube](https://youtu.be/UQJGs3IX-zY)   
