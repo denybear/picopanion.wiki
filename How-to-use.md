@@ -28,18 +28,16 @@ You shall use songxls.py python script as first step. Put songxls.py and your so
 cd {directory name}
 python songxls.py {name_of_your_song_file.xls}
 ```   
-Output of the file is a `song.h` file that shall be compiled to form a new picopanion executable file.
+Output of the file is a `song.h` file that shall be compiled to form a new picopanion executable file.   
+Make sure you copy `song.h` to the source directory of picopanion so it is build properly!   
 
 ### building picopanion executable 
-Refer to 
-
-
-
-
-
-
+Make sure you copy the new `song.h` to the source directory of picopanion so it is build properly!   
+Refer to [How to build](https://github.com/denybear/picopanion/wiki/How-to-build) section of the wiki to know how to build picopanion executable; then, load it in your raspberry pico and you should be able to hear your song!   
 
 # Creating more sounds
+
+
 
 # How does Novation Circuit work?
 Novation Circuit groovebox as a strange behaviour when connected to MIDI host (ie. the pico in this case):
