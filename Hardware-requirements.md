@@ -24,10 +24,13 @@ This design avoids sending voltage to pico GPIO pins, saving extra resistors (wh
 To make it easier to use:
 * I created a wooden casing, containing PI pico board, pico-audio external board, as well as a 5V power bank allowing to power PI pico without any external chord/power. This is the kind of power bank you can buy to charge mobile phones.
 * Power bank is soldered to pico's VBUS and GND.
-* PICO micro-USB plug is connected to Novation Launchpad Mini's MIDI USB input plug (via micro-USB male to USB type A female cable, then USB type A male to USB type B male cable). Novation Launchpad Mini is used as UI (user interface).
+* PICO micro-USB plug is connected to Novation Launchpad Mini's MIDI micro-USB input plug (via micro-USB male to USB type A female cable, then USB type A male to micro-USB male cable). Novation Launchpad Mini is used as UI (user interface).
 * GPIOs 13, 14, 15 and ground (GND) are connected to TRRS female jack. By using a TRRS male-male cable, I can connect the raspberry pico to an external UI device (see pictures below). I did this one from a simple plastic tube and a 3D-printed cradle hosting 3 switches+caps I recycled from an old mechanical keyboard... This external device is great as anyone can use picopanion with only 2 fingers, without thinking too much about it.   
 
 My finished project actually looks like this:   
-**OLD PHOTO, DO NOT TAKE INTO ACCOUNT!!!**   
-![](https://github.com/denybear/midibeat/blob/main/pictures/Picture3.png)
+![](https://github.com/denybear/picopanion/blob/main/pictures/Picture5.png)   
+![](https://github.com/denybear/picopanion/blob/main/pictures/Picture6.png)   
+![](https://github.com/denybear/picopanion/blob/main/pictures/Picture7.png)
+
+
  
